@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hattar och Mössor bildas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 700px; background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .pause-button { position: fixed; top: 20px; right: 20px; background: #ff6b6b; color: white; border: none; padding: 12px 24px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(255,107,107,0.3); z-index: 1000; }
+        .pause-button:hover { background: #ff5252; transform: scale(1.05); }
+        .progress { position: fixed; top: 20px; left: 20px; background: white; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); font-weight: bold; color: #2c3e50; text-decoration: none; cursor: pointer; transition: transform 0.2s; }
+        .progress:hover { transform: scale(1.05); background: #f5f5f5; }
+        h1 { color: #2c3e50; font-size: 28px; margin-bottom: 25px; text-align: center; }
+        .content { font-size: 18px; line-height: 1.8; color: #2c3e50; margin-bottom: 30px; }
+        .content p { margin-bottom: 15px; }
+        .concept { background: #ffd54f; padding: 3px 8px; border-radius: 5px; font-weight: bold; color: #2c3e50; }
+        .completion-task { background: #e3f2fd; padding: 25px; border-radius: 15px; margin: 30px 0; border-left: 5px solid #2196f3; }
+        .completion-task h3 { color: #1976d2; margin-bottom: 15px; font-size: 20px; }
+        .completion-task p { font-size: 17px; margin-bottom: 15px; color: #2c3e50; }
+        .completion-task textarea { width: 100%; min-height: 100px; padding: 15px; border: 3px solid #2196f3; border-radius: 10px; font-size: 16px; font-family: Arial, sans-serif; line-height: 1.6; color: #2c3e50; background: white; resize: vertical; margin: 10px 0; }
+        .completion-task textarea:focus { outline: none; border-color: #1976d2; background: #f8fbff; }
+        .submit-btn { display: block; width: 100%; background: #2196f3; color: white; border: none; padding: 15px; margin: 15px 0; border-radius: 10px; font-size: 17px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .submit-btn:hover { background: #1976d2; transform: scale(1.02); }
+        #success-message { text-align: center; margin-top: 30px; display: none; }
+        .celebration { font-size: 20px; color: #4caf50; font-weight: bold; margin-bottom: 20px; }
+        .next-btn { background: #4caf50; color: white; border: none; padding: 15px 40px; font-size: 20px; border-radius: 30px; cursor: pointer; box-shadow: 0 4px 15px rgba(76,175,80,0.3); font-weight: bold; text-decoration: none; display: inline-block; }
+        .next-btn:hover { background: #45a049; transform: scale(1.05); }
+        .party-box { background: white; border: 3px solid #2196f3; padding: 15px; margin: 10px 0; border-radius: 10px; }
+        .party-box strong { color: #1976d2; display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <a href="summary.html" class="progress">Sida 8 av 40</a>
+    <button class="pause-button" onclick="alert('Ta en paus! Andas djupt tre gånger. När du är redo, fortsätt där du var. Du gör det jättebra! 🌟')">🛑 Jag behöver en paus</button>
+
+    <div class="container">
+        <h1>🎩 Sveriges första partier: Hattar och Mössor</h1>
+
+        <div class="content">
+            <p>I riksdagen bildades Sveriges första politiska partier: <span class="concept">hattarna</span> och <span class="concept">mössorna</span>. De hade olika åsikter om hur Sverige skulle styras.</p>
+
+            <div class="party-box"><strong>🎩 Hattarna</strong> Bestod mest av adel. Ville att Sverige skulle ta tillbaka sin stormaktsställning genom krig mot Ryssland.</div>
+
+            <div class="party-box"><strong>🧢 Mössorna</strong> Bestod mest av borgare och bönder. Ville ha fred och fokusera på handel och jordbruk istället för krig.</div>
+
+            <p>Namnen kom från att hattarna ansåg mössorna var "småborgliga" och mössorna tyckte hattarna var stolta och krigiska.</p>
+        </div>
+
+        <div class="completion-task">
+            <h3>Jämför och förklara 💭</h3>
+            <p><strong>Förklara skillnaden mellan hattarna och mössorna med 2-3 meningar.</strong></p>
+            <p style="font-size: 15px; color: #666;">Tips: Vad ville de olika partierna?</p>
+
+            <textarea id="answer" placeholder="Skriv din förklaring här..."></textarea>
+
+            <button class="submit-btn" onclick="checkAnswer()">Skicka in</button>
+
+            <div id="feedback" style="margin-top: 15px; display:none; padding: 15px; border-radius: 10px; font-weight: bold;"></div>
+
+            <div id="success-message">
+                <p class="celebration">🎉 Bra förklarat!</p>
+                <a href="09-hattarnas-politik.html" class="next-btn">Nästa →</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Metrics tracking
+        const PAGE_NUMBER = 8;
+        const startTime = Date.now();
+        let correctCount = 0;
+        let incorrectCount = 0;
+
+        function saveMetrics() {
+            const timeSpent = (Date.now() - startTime) / 1000;
+            const stored = localStorage.getItem('page_metrics_1700talet_C');
+            const metrics = stored ? JSON.parse(stored) : {};
+            if (!metrics[PAGE_NUMBER]) {
+                metrics[PAGE_NUMBER] = { timeSpent: 0, correctAttempts: 0, incorrectAttempts: 0, userText: '' };
+            }
+            metrics[PAGE_NUMBER].timeSpent += timeSpent;
+            metrics[PAGE_NUMBER].correctAttempts += correctCount;
+            metrics[PAGE_NUMBER].incorrectAttempts += incorrectCount;
+            const textInput = document.getElementById('answer');
+            if (textInput) metrics[PAGE_NUMBER].userText = textInput.value;
+            localStorage.setItem('page_metrics_1700talet_C', JSON.stringify(metrics));
+        }
+        window.addEventListener('beforeunload', saveMetrics);
+
+        function checkAnswer() {
+            const answer = document.getElementById('answer').value.trim();
+            const feedback = document.getElementById('feedback');
+            if (answer.length < 25) {
+                incorrectCount++;
+                feedback.innerHTML = '❌ Försök skriva lite mer - 2-3 meningar!';
+                feedback.style.display = 'block'; feedback.style.background = '#ffcdd2'; feedback.style.color = '#c62828';
+                return;
+            }
+            correctCount++;
+            feedback.innerHTML = '✅ Bra jobbat! Du förstår skillnaden.';
+            feedback.style.display = 'block'; feedback.style.background = '#c8e6c9'; feedback.style.color = '#2e7d32';
+            setTimeout(() => { document.getElementById('success-message').style.display = 'block'; }, 1000);
+        }
+    </script>
+</body>
+</html>

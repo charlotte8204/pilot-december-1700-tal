@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riksdagen får makt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 700px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .pause-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+            z-index: 1000;
+        }
+
+        .pause-button:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .progress {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .progress:hover {
+            transform: scale(1.05);
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .date {
+            background: #64b5f6;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .concept {
+            background: #ffd54f;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .completion-task {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #2196f3;
+        }
+
+        .completion-task h3 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .completion-task p {
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            background: white;
+            border: 3px solid #2196f3;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            transition: all 0.3s;
+        }
+
+        .answer-btn:hover {
+            background: #e3f2fd;
+            transform: scale(1.02);
+        }
+
+        .answer-btn.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .answer-btn.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            display: none;
+        }
+
+        #success-message {
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .celebration {
+            font-size: 20px;
+            color: #4caf50;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .next-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .next-btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <a href="summary.html" class="progress">Sida 4 av 40</a>
+
+    <button class="pause-button" onclick="alert('Ta en paus! Andas djupt tre gånger. När du är redo, fortsätt där du var. Du gör det jättebra! 🌟')">
+        🛑 Jag behöver en paus
+    </button>
+
+    <div class="container">
+        <h1>🏛️ Riksdagen får makten</h1>
+
+        <div class="content">
+            <p>Under frihetstiden fick <span class="concept">riksdagen</span> mer makt än kungen. Detta var en stor förändring!</p>
+
+            <p>Riksdagen bestod av representanter från <strong>fyra stånd</strong>: adel, präster, borgare och bönder. De samlades för att bestämma om lagar, skatter och om Sverige skulle gå i krig.</p>
+
+            <p>En särskild grupp kallad <span class="concept">riksrådet</span> fungerade som regering. De ledde Sverige när riksdagen inte samlades.</p>
+
+            <p>Detta var Sveriges första steg mot <span class="concept">demokrati</span> - även om inte alla fick vara med och bestämma än.</p>
+        </div>
+
+        <div class="completion-task">
+            <h3>Jämför då och nu! 📊</h3>
+            <p><strong>Vilken skillnad var störst mellan före och efter 1719?</strong></p>
+            <p style="font-size: 15px; color: #666;">Välj det påstående som bäst beskriver förändringen</p>
+
+            <button class="answer-btn" onclick="checkAnswer(this, false)">Sverige blev fattigare</button>
+            <button class="answer-btn" onclick="checkAnswer(this, true)">Makten flyttades från kungen till riksdagen</button>
+            <button class="answer-btn" onclick="checkAnswer(this, false)">Svenska språket förändrades helt</button>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div id="success-message">
+                <p class="celebration">🎉 Exakt! Den största förändringen var maktförskjutningen!</p>
+                <a href="05-grundlagen.html" class="next-btn">Nästa →</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Metrics tracking
+        const PAGE_NUMBER = 4;
+        const startTime = Date.now();
+        let correctCount = 0;
+        let incorrectCount = 0;
+
+        function saveMetrics() {
+            const timeSpent = (Date.now() - startTime) / 1000;
+            const stored = localStorage.getItem('page_metrics_1700talet_C');
+            const metrics = stored ? JSON.parse(stored) : {};
+            if (!metrics[PAGE_NUMBER]) {
+                metrics[PAGE_NUMBER] = { timeSpent: 0, correctAttempts: 0, incorrectAttempts: 0, userText: '' };
+            }
+            metrics[PAGE_NUMBER].timeSpent += timeSpent;
+            metrics[PAGE_NUMBER].correctAttempts += correctCount;
+            metrics[PAGE_NUMBER].incorrectAttempts += incorrectCount;
+            localStorage.setItem('page_metrics_1700talet_C', JSON.stringify(metrics));
+        }
+        window.addEventListener('beforeunload', saveMetrics);
+
+        let answered = false;
+
+        function checkAnswer(button, isCorrect) {
+            if (answered) return;
+
+            const buttons = document.querySelectorAll('.answer-btn');
+            const feedback = document.getElementById('feedback');
+
+            if (isCorrect) {
+                correctCount++;
+                answered = true;
+                button.classList.add('correct');
+                feedback.innerHTML = '✅ Precis! Riksdagen hade mest makt under frihetstiden.';
+                feedback.style.display = 'block';
+                feedback.style.background = '#c8e6c9';
+                feedback.style.color = '#2e7d32';
+
+                buttons.forEach(btn => btn.disabled = true);
+
+                setTimeout(() => {
+                    document.getElementById('success-message').style.display = 'block';
+                }, 1000);
+            } else {
+                incorrectCount++;
+                button.classList.add('incorrect');
+                feedback.innerHTML = '❌ Tänk efter - vilken period lärde vi oss om nyss?';
+                feedback.style.display = 'block';
+                feedback.style.background = '#ffcdd2';
+                feedback.style.color = '#c62828';
+
+                setTimeout(() => {
+                    button.classList.remove('incorrect');
+                    feedback.style.display = 'none';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
